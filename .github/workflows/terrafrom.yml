@@ -1,4 +1,8 @@
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 507f7e8 (done)
 name: Terraform AWS Infra
 
 on:
@@ -6,13 +10,18 @@ on:
     branches:
       - main
     paths:
+<<<<<<< HEAD
       - '**/*.tf'
+=======
+      - '*.tf'
+>>>>>>> 507f7e8 (done)
       - '.github/workflows/terrafrom.yml'
 
   push:
     branches:
       - main
     paths:
+<<<<<<< HEAD
       - '**/*.tf'
       - '.github/workflows/terrafrom.yml'
 
@@ -23,6 +32,17 @@ concurrency:
 jobs:
   terraform:
     name: Terraform
+=======
+      - '*.tf'
+      - '.github/workflows/terrafromyml'
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform Deployment
+>>>>>>> 507f7e8 (done)
     runs-on: ubuntu-latest
 
     env:
@@ -34,23 +54,41 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+<<<<<<< HEAD
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.6.0
+=======
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v3
+>>>>>>> 507f7e8 (done)
 
       - name: Terraform Init
         run: terraform init
 
+<<<<<<< HEAD
       - name: Terraform Format Check
         run: terraform fmt -check -recursive
+=======
+      - name: Terraform Format
+        run: terraform fmt -check
+>>>>>>> 507f7e8 (done)
 
       - name: Terraform Validate
         run: terraform validate
 
       - name: Terraform Plan
+<<<<<<< HEAD
         run: terraform plan -out=tfplan
 
       - name: Terraform Apply
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: terraform apply -auto-approve tfplan
+=======
+        run: terraform plan
+
+      - name: Terraform Apply
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: terraform apply -auto-approve
+>>>>>>> 507f7e8 (done)
